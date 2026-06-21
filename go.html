@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>در حال انتقال…</title>
+<style>
+  body{font-family:system-ui,Tahoma,Arial,sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;background:#0f172a;color:#e2e8f0}
+  .box{text-align:center;padding:24px}
+  .spin{width:46px;height:46px;border:4px solid #334155;border-top-color:#38bdf8;border-radius:50%;animation:r 1s linear infinite;margin:0 auto 18px}
+  @keyframes r{to{transform:rotate(360deg)}}
+  a{color:#38bdf8}
+  p{margin:6px 0}
+</style>
+</head>
+<body>
+  <div class="box">
+    <div class="spin"></div>
+    <p>در حال انتقال…</p>
+    <p id="fallback" style="display:none">اگر به‌طور خودکار منتقل نشدید، <a id="link" href="#">اینجا کلیک کنید</a>.</p>
+  </div>
+
+  <script>
+  // =================== تنظیمات ===================
+  // کد GoatCounter شما (همون ساب‌دامین در goatcounter.com).
+  // برای فعال‌کردن شمارش اسکن، اینجا کدت رو بذار. خالی = شمارش غیرفعال.
+  const GOATCOUNTER_CODE = ""; // مثال: "myqr"
+  // اگر کد QR ناشناخته/خالی بود، کاربر به این آدرس می‌رود:
+  const DEFAULT_URL = "https://example.com";
+  // ==============================================
+
+  function getParam(name){
+    return new URLSearchParams(location.search).get(name);
+  }
+
+  async function main(){
+    const code = (getParam("c") || "").trim();
+    let target = DEFAULT_URL;
+
+    // مقصد فعلی را از فایل destinations.json بخوان
+    try {
+      const res = await fetch("destinations.json?ts=" + Date.now(), { cache: "no-store" });
+      const map = await res.json();
+      if (code && map[code]) target = map[code];
+    } catch (e) { /* اگر نشد، از DEFAULT_URL استفاده می‌شود */ }
+
+    // شمارش اسکن (بدون انتظار)
+    if (GOATCOUNTER_CODE) {
+      try {
+        const img = new Image();
+        const p = "/qr/" + encodeURIComponent(code || "unknown");
+        img.src = "https://" + GOATCOUNTER_CODE + ".goatcounter.com/count"
+                + "?p=" + encodeURIComponent(p)
+                + "&t=" + encodeURIComponent(code || "unknown")
+                + "&r=" + encodeURIComponent(document.referrer || "");
+      } catch (e) {}
+    }
+
+    // نمایش لینک پشتیبان و انتقال
+    const link = document.getElementById("link");
+    link.href = target;
+    document.getElementById("fallback").style.display = "block";
+    setTimeout(function(){ location.replace(target); }, 400);
+  }
+
+  main();
+  </script>
+</body>
+</html>
