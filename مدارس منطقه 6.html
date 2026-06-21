@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مدارس غیردولتی منطقه ۶ تهران</title>
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.0.0/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+<style>
+:root{
+  --bg-color:#f8fafc; --text-main:#1e293b; --text-muted:#64748b;
+  --header-bg:#ffffff; --card-bg:#ffffff; --primary:#3b82f6; --primary-hover:#2563eb;
+  --accent:#e2e8f0; --shadow-sm:0 1px 3px rgba(0,0,0,0.1); --shadow-md:0 4px 15px rgba(0,0,0,0.05);
+  --border-color:#e2e8f0; --gender-boy:#0ea5e9; --gender-girl:#ec4899;
+}
+[data-theme="dark"]{
+  --bg-color:#0f172a; --text-main:#f1f5f9; --text-muted:#94a3b8;
+  --header-bg:#1e293b; --card-bg:#1e293b; --primary:#60a5fa; --primary-hover:#93c5fd;
+  --accent:#334155; --shadow-sm:0 1px 3px rgba(0,0,0,0.5); --shadow-md:0 4px 15px rgba(0,0,0,0.3);
+  --border-color:#334155; --gender-boy:#38bdf8; --gender-girl:#f472b6;
+}
+*{box-sizing:border-box;}
+body{font-family:'Vazirmatn',sans-serif;background-color:var(--bg-color);color:var(--text-main);margin:0;padding:0;transition:background-color .3s ease,color .3s ease;overflow-x:hidden;}
+header{background-color:var(--header-bg);padding:11px 18px;display:flex;justify-content:space-between;align-items:center;box-shadow:var(--shadow-sm);position:sticky;top:0;z-index:100;border-bottom:1px solid var(--border-color);}
+h1{margin:0;font-size:1.05rem;color:var(--primary);display:flex;align-items:center;gap:8px;}
+.theme-toggle{background-color:var(--accent);color:var(--text-main);border:none;width:38px;height:38px;padding:0;border-radius:50%;cursor:pointer;font-size:1.1rem;transition:all .2s ease;display:flex;align-items:center;justify-content:center;}
+.theme-toggle:hover{background-color:var(--primary);}
+.container{max-width:900px;margin:28px auto;padding:0 20px;position:relative;}
+.search-wrap{position:relative;margin-bottom:26px;}
+.search-box{width:100%;padding:15px 50px 15px 18px;border-radius:14px;border:1px solid var(--border-color);background-color:var(--card-bg);color:var(--text-main);font-family:inherit;font-size:1rem;box-shadow:var(--shadow-sm);transition:border-color .2s ease,box-shadow .2s ease;}
+.search-box:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(59,130,246,.15);}
+.search-icon{position:absolute;top:50%;right:18px;transform:translateY(-50%);font-size:1.2rem;color:var(--text-muted);pointer-events:none;}
+.page{display:none;animation:fadeInSlide .4s cubic-bezier(.4,0,.2,1) forwards;}
+.page.active{display:block;}
+@keyframes fadeInSlide{from{opacity:0;transform:translateX(-20px);}to{opacity:1;transform:translateX(0);}}
+.section-label{font-size:.95rem;color:var(--text-muted);margin:0 4px 14px;font-weight:600;}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;}
+.card{background-color:var(--card-bg);border-radius:16px;padding:28px 20px;text-align:center;box-shadow:var(--shadow-md);cursor:pointer;border:1px solid var(--border-color);transition:all .3s ease;position:relative;overflow:hidden;}
+.card::before{content:'';position:absolute;top:0;right:0;width:100%;height:4px;background-color:var(--primary);transform:scaleX(0);transition:transform .3s ease;}
+.card:hover::before{transform:scaleX(1);}
+.card:hover{transform:translateY(-5px);box-shadow:0 8px 25px rgba(0,0,0,.1);}
+[data-theme="dark"] .card:hover{box-shadow:0 8px 25px rgba(0,0,0,.5);}
+.card-icon{font-size:3.2rem;margin-bottom:12px;display:inline-block;transition:transform .3s ease;}
+.card:hover .card-icon{transform:scale(1.1);}
+.card-title{font-size:1.12rem;font-weight:700;}
+.card-count{margin-top:8px;font-size:.85rem;color:var(--text-muted);font-weight:600;}
+.detail-header{display:flex;flex-direction:column;gap:15px;margin-bottom:22px;}
+.back-btn{background-color:transparent;color:var(--text-main);border:1px solid var(--border-color);padding:8px 16px;border-radius:8px;cursor:pointer;font-family:inherit;font-weight:600;display:inline-flex;align-items:center;gap:8px;width:fit-content;transition:all .2s ease;}
+.back-btn:hover{background-color:var(--accent);}
+.page-title{color:var(--text-main);margin:0;font-size:1.4rem;}
+.filter-container{display:flex;gap:10px;background-color:var(--card-bg);padding:6px;border-radius:12px;border:1px solid var(--border-color);width:fit-content;flex-wrap:wrap;}
+.filter-btn{background-color:transparent;border:none;color:var(--text-muted);padding:8px 18px;border-radius:8px;cursor:pointer;font-family:inherit;font-weight:600;transition:all .2s ease;}
+.filter-btn.active{background-color:var(--primary);color:#fff;box-shadow:var(--shadow-sm);}
+.filter-btn:hover:not(.active){background-color:var(--accent);color:var(--text-main);}
+.school-card{background-color:var(--card-bg);border-radius:12px;padding:18px 20px;margin-bottom:14px;box-shadow:var(--shadow-sm);border:1px solid var(--border-color);display:flex;flex-direction:column;gap:9px;transition:transform .2s ease;}
+.school-card:hover{transform:translateX(-5px);}
+.school-header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px dashed var(--border-color);padding-bottom:10px;gap:10px;flex-wrap:wrap;}
+.school-name{font-size:1.15rem;font-weight:700;color:var(--text-main);display:flex;align-items:center;gap:8px;}
+.badges{display:flex;gap:6px;align-items:center;flex-wrap:wrap;}
+.gender-badge{font-size:.78rem;padding:4px 10px;border-radius:20px;font-weight:bold;color:#fff;}
+.gender-badge.boys{background-color:var(--gender-boy);}
+.gender-badge.girls{background-color:var(--gender-girl);}
+.cat-badge{font-size:.78rem;padding:4px 10px;border-radius:20px;font-weight:600;background-color:var(--accent);color:var(--text-main);}
+.school-detail{font-size:.93rem;color:var(--text-muted);display:flex;align-items:flex-start;gap:8px;line-height:1.7;}
+.school-detail strong{color:var(--text-main);font-weight:600;white-space:nowrap;}
+.school-detail a{color:var(--primary);text-decoration:none;}
+.school-detail a:hover{text-decoration:underline;}
+.empty-state{text-align:center;padding:40px;color:var(--text-muted);font-size:1.1rem;}
+.call-link{display:inline-flex;align-items:center;gap:6px;background-color:#16a34a;color:#fff !important;padding:5px 14px;border-radius:20px;font-size:.85rem;font-weight:700;text-decoration:none !important;transition:background-color .2s ease,transform .15s ease;}
+.call-link:hover{background-color:#15803d;transform:translateY(-1px);}
+[data-theme="dark"] .call-link{background-color:#22c55e;color:#04210f !important;}
+[data-theme="dark"] .call-link:hover{background-color:#4ade80;}
+.results-count{font-size:.9rem;color:var(--text-muted);margin:0 4px 14px;font-weight:600;}
+mark{background:transparent;color:var(--primary);font-weight:800;}
+footer{text-align:center;color:var(--text-muted);font-size:.8rem;padding:24px;}
+@media (max-width:600px){
+  header{padding:8px 14px;}
+  h1{font-size:.92rem;}
+  h1 span{font-size:1.15rem !important;}
+  .theme-toggle{width:34px;height:34px;font-size:1rem;}
+  .container{margin:12px auto 0;padding:0 14px;}
+  .search-wrap{margin-bottom:14px;}
+  .search-box{padding:12px 44px 12px 14px;font-size:.95rem;}
+  #homePage.active{display:flex;flex-direction:column;height:calc(100vh - 130px);height:calc(100dvh - 130px);}
+  #homePage.active .section-label{margin-bottom:10px;}
+  #categoryGrid{flex:1;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr);gap:12px;}
+  .card{padding:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+  .card-icon{font-size:2.7rem;margin-bottom:6px;}
+  .card-title{font-size:1rem;}
+  .card-count{margin-top:6px;}
+  footer{display:none;}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1><span style="font-size:1.25rem;">🎓</span> راهنمای مدارس منطقه ۶</h1>
+  <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn" aria-label="تغییر تم">🌙</button>
+</header>
+<div class="container">
+  <div class="search-wrap">
+    <input type="text" id="globalSearch" class="search-box" placeholder="جستجوی نام مدرسه یا آدرس در همه‌ی دسته‌ها..." oninput="onSearch()" />
+    <span class="search-icon">🔍</span>
+  </div>
+
+  <div id="homePage" class="page active">
+    <div class="section-label">یک مقطع را انتخاب کنید یا از جستجوی بالا استفاده کنید.</div>
+    <div class="grid" id="categoryGrid"></div>
+  </div>
+
+  <div id="detailPage" class="page">
+    <div class="detail-header">
+      <button class="back-btn" onclick="goHome()"><span>→</span> بازگشت</button>
+      <h2 id="pageTitle" class="page-title"></h2>
+      <div class="filter-container">
+        <button class="filter-btn active" data-filter="all" onclick="applyFilter('all')">همه</button>
+        <button class="filter-btn" data-filter="boys" onclick="applyFilter('boys')">پسرانه 👦</button>
+        <button class="filter-btn" data-filter="girls" onclick="applyFilter('girls')">دخترانه 👧</button>
+      </div>
+    </div>
+    <div id="schoolList"></div>
+  </div>
+
+  <div id="searchPage" class="page">
+    <div class="detail-header">
+      <div class="filter-container">
+        <button class="filter-btn active" data-sgender="all" onclick="setSearchGender('all')">همه</button>
+        <button class="filter-btn" data-sgender="boys" onclick="setSearchGender('boys')">پسرانه 👦</button>
+        <button class="filter-btn" data-sgender="girls" onclick="setSearchGender('girls')">دخترانه 👧</button>
+      </div>
+      <div class="filter-container">
+        <button class="filter-btn active" data-sstage="all" onclick="setSearchStage('all')">همه مقاطع</button>
+        <button class="filter-btn" data-sstage="primary" onclick="setSearchStage('primary')">دبستان</button>
+        <button class="filter-btn" data-sstage="middle" onclick="setSearchStage('middle')">متوسطه اول</button>
+        <button class="filter-btn" data-sstage="high" onclick="setSearchStage('high')">متوسطه دوم</button>
+        <button class="filter-btn" data-sstage="vocational" onclick="setSearchStage('vocational')">هنرستان</button>
+      </div>
+    </div>
+    <div class="results-count" id="resultsCount"></div>
+    <div id="searchList"></div>
+  </div>
+</div>
+<footer>منبع: لیست مدارس غیردولتی منطقه ۶ تهران · سال تحصیلی ۱۴۰۳-۱۴۰۴</footer>
+
+<script>
+const DB = {"order": ["primary", "middle", "high", "vocational"], "titles": {"primary": "دبستان‌های غیردولتی", "middle": "دبیرستان‌های دوره اول (متوسطه اول)", "high": "دبیرستان‌های دوره دوم (متوسطه دوم)", "vocational": "هنرستان‌های فنی و کاردانش"}, "icons": {"primary": "🎒", "middle": "📚", "high": "🏫", "vocational": "🛠️"}, "schools": [{"cat": "primary", "gender": "girls", "name": "انديشمند فردا", "address": "تهران، منطقه ۶، خیابان شهيدمطهري خیابان ميرزاي شيرازي خیابان عرفان پلاک 3", "post": "1586737115", "phone": "67419000"}, {"cat": "primary", "gender": "girls", "name": "حضرت رقیه (س)", "address": "تهران، منطقه ۶، خیابان یوسف آباد خیابان ابن سینا کوچه 21/1 پلاک 4", "post": "1433883371", "phone": "88557504-6"}, {"cat": "primary", "gender": "girls", "name": "ساعی دوره اول", "address": "تهران، منطقه ۶، خیابان یوسف آباد خیابان جهان آرا نبش کوچه 15 عزیزی پلاک 1", "post": "1438693761", "phone": "88010240"}, {"cat": "primary", "gender": "girls", "name": "ساعی دوره ی دوم", "address": "تهران، منطقه ۶، خیابان یوسف آباد خیابان جهان آرا کوی 41غربی پلاک 48", "post": "1436633151", "phone": "09121951545"}, {"cat": "primary", "gender": "girls", "name": "ستارگان زمین", "address": "تهران، منطقه ۶، خیابان فلسطین جنوبی کوچه ذاکری پلاک 409", "post": "1416763111", "phone": "88903525"}, {"cat": "primary", "gender": "girls", "name": "سرآمد", "address": "تهران، منطقه ۶، خیابان وليعصر خیابان زرتشت غربي بعد از بیمارستان مهر پلاک90", "post": "1415683861", "phone": "88967300"}, {"cat": "primary", "gender": "girls", "name": "سرآمد", "address": "تهران، منطقه ۶، خیابان وليعصر خیابان زرتشت غربي بعد از بیمارستان مهر پلاک90", "post": "1415683861", "phone": "88967300"}, {"cat": "primary", "gender": "girls", "name": "شایستگان خرد", "address": "تهران، منطقه ۶، میدان فاطمي خیابان چهلستون – خیابان 4چهارم غربی پلاک 45", "post": "1431673941", "phone": "88995532"}, {"cat": "primary", "gender": "girls", "name": "شکوه شفق", "address": "تهران، منطقه ۶، خیابان انقلاب نرسیده به چهار راه کالج کوی البرز دو روبروی دبیرستان البرز-پلاک10", "post": "1591643513", "phone": "66974831"}, {"cat": "primary", "gender": "girls", "name": "فرهيختگان", "address": "تهران، منطقه ۶، اتوبان كردستان بلوار آزادگان خیابان 18خیابان شهيد زره پوش پلاک29", "post": "", "phone": "88002206"}, {"cat": "primary", "gender": "girls", "name": "قیاس", "address": "تهران، منطقه ۶، خیابان فاطمی غربی نبش خیابان سیندخت پلاک 230", "post": "1418636361", "phone": "66425719"}, {"cat": "primary", "gender": "girls", "name": "مداد رنگي", "address": "تهران، منطقه ۶، خیابان یوسف آباد خیابان 12 جهان آراء نبش ساجدی پلاک 6", "post": "1431945952", "phone": "88034654"}, {"cat": "primary", "gender": "girls", "name": "مداد رنگي", "address": "تهران، منطقه ۶، خیابان یوسف آباد خیابان 12 جهان آراء نبش ساجدی پلاک 6", "post": "1431945952", "phone": "88034654"}, {"cat": "primary", "gender": "girls", "name": "مروا", "address": "تهران، منطقه ۶، خیابان یوسف آباد خیابان فتحی شقاقی نبش خیابان چهلستون پلاک 62", "post": "1431783815", "phone": "88107761"}, {"cat": "primary", "gender": "girls", "name": "ممتازحنان", "address": "تهران، منطقه ۶، تهران خیابان فاطمی غربی خیابان پروین نبش خیابان نادر پلاک 3", "post": "1418635461", "phone": "66578329"}, {"cat": "primary", "gender": "girls", "name": "مهتاب", "address": "تهران، منطقه ۶، خ جهان آرا نبش جهان آرا 25پ 62", "post": "1438953861", "phone": "88223271"}, {"cat": "primary", "gender": "girls", "name": "ندا", "address": "تهران، منطقه ۶، خیابان فاطمی خیابان پروین اعتصامی نبش آونگ پلاک 21", "post": "1413843111", "phone": "86093173"}, {"cat": "primary", "gender": "girls", "name": "هاجر", "address": "تهران، منطقه ۶، میدان انقلاب اسلامی خیابان آزادی خیابان والعصر نبش کوچه شهید محمد بزمه پلاک 9", "post": "1419983581", "phone": "66573156"}, {"cat": "primary", "gender": "boys", "name": "امام حسین (ع)", "address": "تهران، منطقه ۶، خ انقلاب اسلامی. خ 16 آذر. کوچه فروزانفر پلاک 5 و 7", "post": "1417955177", "phone": "66568000-1"}, {"cat": "primary", "gender": "boys", "name": "انديشمند فردا", "address": "تهران، منطقه ۶، خیابان فاطمي غربي مابین جمال زاده و سيندخت پلاک 250", "post": "1418636111", "phone": "67419000"}, {"cat": "primary", "gender": "boys", "name": "انرژي اتمي", "address": "تهران، منطقه ۶، خیابان شیراز جنوبی خیابان آقاعلیخانی شرقی پلاک 11", "post": "1436955341", "phone": "88037641"}, {"cat": "primary", "gender": "boys", "name": "بشارت موعود", "address": "تهران، منطقه ۶، بلوار آزادگان. خ 25شرقي. پلاک 42", "post": "1437695111", "phone": "88012406"}, {"cat": "primary", "gender": "boys", "name": "پويش", "address": "تهران، منطقه ۶، خ یوسف آباد. خ جهان آرا. نبش34 مدبر", "post": "", "phone": "88639408"}, {"cat": "primary", "gender": "boys", "name": "راه كرامت", "address": "تهران، منطقه ۶، بلوار کشاورز خیابان 16آذر کوچه طاهري پلاک 4", "post": "1417983443", "phone": "88961881"}, {"cat": "primary", "gender": "boys", "name": "سما", "address": "تهران، منطقه ۶، اميراباد شمالي. خ 17. کوچه نادر ابراهیمی. پلاک 119", "post": "", "phone": "88224936"}, {"cat": "primary", "gender": "boys", "name": "شعبانیه", "address": "تهران، منطقه ۶، خ يوسف آباد. خ 15. پلاك30", "post": "1433673481", "phone": "88714039"}, {"cat": "primary", "gender": "boys", "name": "شهریار", "address": "تهران، منطقه ۶، خ کارگر شمالی. بعد از تقاطع فاطمی. کوچه فردوسی. پلاک 6", "post": "1418673511", "phone": "66574468"}, {"cat": "primary", "gender": "boys", "name": "فرديس مهر", "address": "تهران، منطقه ۶، اول پل حافظ. خ رشت. روبروی درب دانشگاه امیرکبیر. پلاک 59", "post": "1591718914", "phone": "66176013"}, {"cat": "primary", "gender": "boys", "name": "فرزندان برتر", "address": "تهران، منطقه ۶، خ یوسف آباد. خ اکبری. نبش 25. پلاک42", "post": "1433873743", "phone": "88715044"}, {"cat": "primary", "gender": "boys", "name": "ممتازحنان", "address": "تهران، منطقه ۶، خ فلسطین شمالی. خ حجت دوست. بعد ازطوس. پلاک 28", "post": "1416644341", "phone": "88959223"}, {"cat": "primary", "gender": "boys", "name": "مهرولايت", "address": "تهران، منطقه ۶، بلوار کشاورز. خ دايمي. كوچه آذردبانلو پلاك 17", "post": "1415643441", "phone": "88980396"}, {"cat": "primary", "gender": "boys", "name": "نوید صالحین", "address": "تهران، منطقه ۶، خ ملاصدرا. شیخ بهایی جنوبی. خ 64 غربی(ایرانشناسی). شهرک والفجر. خ یازدهم. میدان شقایق. پلاک 1", "post": "1437838111", "phone": "88065318"}, {"cat": "middle", "gender": "girls", "name": "اندیشمند فردا", "address": "تهران، منطقه ۶، خیابان ولیعصر بالاتر از خیابان شهید بهشتی نبش کوچه دلافروز پلاک 25", "post": "1511733110", "phone": "67419000"}, {"cat": "middle", "gender": "girls", "name": "انرژی اتمی", "address": "تهران، منطقه ۶، خیابان کارگر شمالی خیابان بیستم انتهای فجر 2 پلاک 84", "post": "1437644541", "phone": "88351822"}, {"cat": "middle", "gender": "girls", "name": "خبرگان هدف", "address": "تهران، منطقه ۶، امیر آباد شمالی خیابان بیستم خیابان آزادگان کوچه 23 پلاک 9", "post": "1437747113", "phone": "88000558"}, {"cat": "middle", "gender": "girls", "name": "ساعی", "address": "تهران، منطقه ۶، خیابان سید جمال الدین اسدآبادی خیابان جهان آرا کوی 41 غربی پلاک 48", "post": "1436633151", "phone": "88628791"}, {"cat": "middle", "gender": "girls", "name": "ستارگان زمین", "address": "تهران، منطقه ۶، فلسطین شمالی نبش کوچه فرشید پلاک 3", "post": "1415833311", "phone": "88903525"}, {"cat": "middle", "gender": "girls", "name": "سراي دانش", "address": "تهران، منطقه ۶، خیابان انقلاب نبش خیابان برادران مظفر پلاک 56", "post": "1416935871", "phone": "66465986"}, {"cat": "middle", "gender": "girls", "name": "شکوه شفق", "address": "تهران، منطقه ۶، خیابان نجات الهی کوچه سپاس پلاک 5", "post": "1415833311", "phone": "88948291"}, {"cat": "middle", "gender": "girls", "name": "علامه جعفری", "address": "تهران، منطقه ۶، میدان فاطمی ابتدای خیابان کمنام خیابان جهانمهر روبروی مسجد ریحان پلاک 16", "post": "1431634913", "phone": "88961058"}, {"cat": "middle", "gender": "girls", "name": "علامه طباطبایی", "address": "تهران، منطقه ۶، سید جمال الدین اسدآبادی خیابان 35 پلاک 30", "post": "1434644551", "phone": "88063672"}, {"cat": "middle", "gender": "girls", "name": "فرهیختگان نو", "address": "تهران، منطقه ۶، خ كارگر شمالي. بعد از بلوار كشاورز. خ شهيد صدوقي. پلاك 36", "post": "", "phone": "66917812"}, {"cat": "middle", "gender": "girls", "name": "قیاس", "address": "تهران، منطقه ۶، خیابان فاطمی غربی خیابان سیندخت کوچه پوررحیمی پلاک 226", "post": "1418636411", "phone": "6330-120"}, {"cat": "middle", "gender": "girls", "name": "ممتازحنان", "address": "تهران، منطقه ۶، خیابان فاطمی غربی روبروی سفارت پاکستان کوچه پروین نبش نادر پلاک 3", "post": "1418635461", "phone": "66578329"}, {"cat": "middle", "gender": "girls", "name": "ندا", "address": "تهران، منطقه ۶، خیابان کارگرشمالی خیابان چهارم پلاک 20", "post": "1413694381", "phone": "88004010"}, {"cat": "middle", "gender": "girls", "name": "هاجر", "address": "تهران، منطقه ۶، خیابان آزادی بعد از خیابان جمالزاده خیابان والعصر کوچه شهید محمد بزمه پلاک 28", "post": "1419781155", "phone": "66911567"}, {"cat": "middle", "gender": "boys", "name": "انديشمند فردا", "address": "تهران، منطقه ۶، اتوبان شهید چمران باقرخان شرقی روبروی بیمارستان خمینی(ره) پلاک 43", "post": "1366639493", "phone": "66429561"}, {"cat": "middle", "gender": "boys", "name": "اندیشه مبتکران", "address": "تهران، منطقه ۶، خیابان جمالزاده شمالی تقاطع فرصت پلاک 37", "post": "1418814171", "phone": "66434308"}, {"cat": "middle", "gender": "boys", "name": "انرژی اتمی", "address": "تهران، منطقه ۶، خیابان کارگر شمالی، خیابان بیستم، شهید ابطحی پلاک .83", "post": "1439954981", "phone": "88359307"}, {"cat": "middle", "gender": "boys", "name": "انرژی مثبت", "address": "تهران، منطقه ۶، آزادگان خیابان 23 جنب اتوبان کردستان پلاک 1", "post": "1437674511", "phone": "88001005"}, {"cat": "middle", "gender": "boys", "name": "جهان دانش", "address": "تهران، منطقه ۶، بزرگراه کردستان خیابان 27 بیست متری دوم شهید حسین نیا پلاک 21", "post": "", "phone": "86054210"}, {"cat": "middle", "gender": "boys", "name": "سرای دانش", "address": "تهران، منطقه ۶، خیابان سمیه خیابان پورموسی کوچه شیرین پلاک 11", "post": "", "phone": "86037890"}, {"cat": "middle", "gender": "boys", "name": "سرای علم مبتکران", "address": "تهران، منطقه ۶، بزرگراه جلال آل احمد شرق به غرب نرسیده به اتوبان چمران کوی پروانه خیابان چهارم نبش کوچه پرنده پلاک 11", "post": "1439934674", "phone": "88221913"}, {"cat": "middle", "gender": "boys", "name": "سما 1", "address": "تهران، منطقه ۶، خیابان کارگرشمالی خیابان نادر ابراهیمی(17)پلاک 150", "post": "1439833173", "phone": "88633524"}, {"cat": "middle", "gender": "boys", "name": "فراگیران مرزی", "address": "تهران، منطقه ۶، خیابان مطهری بعد از تقاطع قائم مقامی ابتدای خیابان گلریز پلاک 10", "post": "1588636313", "phone": "86074250"}, {"cat": "middle", "gender": "boys", "name": "فرزندان يوسف آباد", "address": "تهران، منطقه ۶، خیابان 64 یوسف اباد پلاک 14", "post": "1314251478", "phone": "88621506-9"}, {"cat": "middle", "gender": "boys", "name": "كارآفرين", "address": "تهران، منطقه ۶، خیابان سید جمال الدین خیابان 23 کوچه شایان پلاک 11", "post": "1433843941", "phone": "88714990"}, {"cat": "middle", "gender": "boys", "name": "کوثر", "address": "تهران، منطقه ۶، نرسیده به میدان فردوسی خیابان ایرانشهر جنوبی کوچه علامه دهخداشرقی پلاک 4", "post": "", "phone": "88826172"}, {"cat": "middle", "gender": "boys", "name": "ممتاز حنان", "address": "تهران، منطقه ۶، خیابان فلسطین خیابان حجت دوست بعد از خیابان طوس پلاک 30 و 32", "post": "", "phone": "88959292"}, {"cat": "middle", "gender": "boys", "name": "مهر ولایت", "address": "تهران، منطقه ۶، خیابان سرپرست جنوبی بن بست دوم پلاک 1", "post": "1416884311", "phone": "66964184"}, {"cat": "middle", "gender": "boys", "name": "موسی بن عمران", "address": "تهران، منطقه ۶، خیابان فلسطین شمالی کوچه مرتضی زاده پلاک 2", "post": "", "phone": "88986268"}, {"cat": "middle", "gender": "boys", "name": "نوید صالحین", "address": "تهران، منطقه ۶، خیابان ملاصدرا خیابان شیخ بهایی جنوبی خیابان 64 غربی شهرک والفجر خیابان 11 میدان شقایق پلاک 1", "post": "1437838151", "phone": "88065327"}, {"cat": "high", "gender": "girls", "name": "انديشمند فردا", "address": "تهران، منطقه ۶، خیابان ولیعصر، بالاتر از خیابان شهید بهشتی ، نبش کوچه دل افروز پ25", "post": "1511733110", "phone": "67419000"}, {"cat": "high", "gender": "girls", "name": "انرژی اتمی", "address": "تهران، منطقه ۶، خ کارگر شمالی ، خ ابطحی(بیستم) ، انتهای خ فجر2 ، نبش خیابان 21 غربی، پلاک 79", "post": "1439955659", "phone": "88358294"}, {"cat": "high", "gender": "girls", "name": "برآيند", "address": "تهران، منطقه ۶، میدان فاطمی ، ابتدای جویابر ، غفاری غربی ، پلاک 34", "post": "", "phone": "88973801"}, {"cat": "high", "gender": "girls", "name": "بهشت", "address": "تهران، منطقه ۶، میدان توحید خیابان توحید خ فرصت شیرازی پلاک 107", "post": "1419794791", "phone": "66424294"}, {"cat": "high", "gender": "girls", "name": "جامی نوین", "address": "تهران، منطقه ۶، خ وصال ، خ ایتالیا ، پلاک 58", "post": "1416613431", "phone": "88990305"}, {"cat": "high", "gender": "girls", "name": "ریحانه الرسول", "address": "تهران، منطقه ۶، کارگر شمالی ، خیابان یازدهم ، پلاک 62", "post": "1439713963", "phone": "88011978"}, {"cat": "high", "gender": "girls", "name": "سرای دانش", "address": "تهران، منطقه ۶، خیابان فلسطین ، بن بست قلم چی ، پلاک 3", "post": "1416814443", "phone": "66406406"}, {"cat": "high", "gender": "girls", "name": "علامه جعفری", "address": "تهران، منطقه ۶، فاطمی ، شهید گمنام ، خ جهانمهر ، روبروی مسجد ریحان ، پلاک 16", "post": "1431634911", "phone": "88961058"}, {"cat": "high", "gender": "girls", "name": "علامه طباطبایی", "address": "تهران، منطقه ۶، یوسف آباد ، بالاتر از میدان فرهنگ ، کوچه 35 پ30", "post": "1434644551", "phone": "88063672"}, {"cat": "high", "gender": "girls", "name": "فرهیختگان نو", "address": "تهران، منطقه ۶، خ كارگر شمالي. بعد از بلوار كشاورز. خ شهيد صدوقي. پلاك 36", "post": "1418753651", "phone": "66917812"}, {"cat": "high", "gender": "girls", "name": "قياس", "address": "تهران، منطقه ۶، تهران، خیابان فاطمی غربی ، چهارراه سیندخت ، پلاک 266", "post": "", "phone": "66944987-9"}, {"cat": "high", "gender": "girls", "name": "ممتازحنان", "address": "تهران، منطقه ۶، خیابان فاطمی غربی - خ پروین، نبش نادر ، پلاک 3", "post": "", "phone": "66578329"}, {"cat": "high", "gender": "girls", "name": "هدف", "address": "تهران، منطقه ۶، میدان فاطمی ، خ جهان مهر ، کوچه راد افزون ، پلاک 73", "post": "", "phone": "88954760"}, {"cat": "high", "gender": "boys", "name": "احتصان ذهن", "address": "تهران، منطقه ۶، خیابان سید جمال الدین کوچه 26 پلاک 53", "post": "", "phone": "88005464"}, {"cat": "high", "gender": "boys", "name": "انديشه مبتكران", "address": "تهران، منطقه ۶، بلوار کشاورز نرسیده به خیابان جمالزاده شمالی پلاک 358", "post": "", "phone": "66434308"}, {"cat": "high", "gender": "boys", "name": "اندیشمند فردا", "address": "تهران، منطقه ۶، اتوبان شهید چمران خیابان باقرخان شرقی روبروی بیمارستان امام خمینی پلاک 43", "post": "", "phone": "66429561"}, {"cat": "high", "gender": "boys", "name": "انرژی اتمی", "address": "تهران، منطقه ۶، خیابان کارگرشمالی خیابان بیستم بلوار جانبازان انتهای 23 غربی پلاک 90و92", "post": "", "phone": "88015863-4"}, {"cat": "high", "gender": "boys", "name": "انرژی مثبت", "address": "تهران، منطقه ۶، کردستان جنوبی ، خیابان 23 شرقی ، پلاک 1", "post": "", "phone": "88001005"}, {"cat": "high", "gender": "boys", "name": "برآيند", "address": "تهران، منطقه ۶، خابان فاطمی غربی ، نبش خیابان سیندخت جنوبی", "post": "", "phone": "66561871"}, {"cat": "high", "gender": "boys", "name": "جهان دانش", "address": "تهران، منطقه ۶، میدان فاطمی خیابان چهلستون کوچه دوم پلاک 27", "post": "", "phone": "88985470-2"}, {"cat": "high", "gender": "boys", "name": "خاتم نوين", "address": "تهران، منطقه ۶، خیابان کارگر شمالی خیابان نصرت خیابان شهید ثابت خیابان شهید جعفرزادگان پلاک 22", "post": "", "phone": "66922240"}, {"cat": "high", "gender": "boys", "name": "رازی", "address": "تهران، منطقه ۶، یوسف آباد (سید جمال الدین اسد آبادی)خیابان 9 پلاک34", "post": "", "phone": "88705742"}, {"cat": "high", "gender": "boys", "name": "سرای دانش", "address": "تهران، منطقه ۶، خیابان سمیه خیابان پورموسی کوچه شیرین پلاک 11-14", "post": "", "phone": "86037890"}, {"cat": "high", "gender": "boys", "name": "سرزمین پارس", "address": "تهران، منطقه ۶، خ یوسف اباد. بالاتر از خ فتحی شقاقی. نبش كوچه هفتم. پ 35", "post": "", "phone": "88718940"}, {"cat": "high", "gender": "boys", "name": "سلام 3", "address": "تهران، منطقه ۶، میدان فاطمی خ بیستون خیابان بوعلی سینا شرقی پلاک 48", "post": "", "phone": "88957210"}, {"cat": "high", "gender": "boys", "name": "سماء", "address": "تهران، منطقه ۶، خ كارگر شمالي. خ 17. پلاك 150", "post": "", "phone": "88010227"}, {"cat": "high", "gender": "boys", "name": "علامه طبا طبایی 1", "address": "تهران، منطقه ۶، خ کارگرشمالی. خ شهيد شكرالله. پلاك84", "post": "", "phone": "88631200"}, {"cat": "high", "gender": "boys", "name": "علامه طباطبايی 2", "address": "تهران، منطقه ۶، كارگر شمالي. بين نصرت و بلوار كشاورز. نبش كوچه شهيد طاهري. پلاك 1541", "post": "", "phone": "88993027"}, {"cat": "high", "gender": "boys", "name": "فرزندان برتر", "address": "تهران، منطقه ۶، يوسف اباد. خ اسدابادي. خ 23. خ شايان. پلاك 11", "post": "", "phone": "88101246"}, {"cat": "high", "gender": "boys", "name": "كوثر", "address": "تهران، منطقه ۶، خ ايرانشهر جنوبي كوچه علامه دهخدا پلاك 4", "post": "", "phone": "88826172"}, {"cat": "high", "gender": "boys", "name": "مبتکران", "address": "تهران، منطقه ۶، نهران خیابان حافظ خ رشت پ 31", "post": "", "phone": "66402672"}, {"cat": "high", "gender": "boys", "name": "ممتاز حنان", "address": "تهران، منطقه ۶، فلسطین حجت دوست پ30", "post": "", "phone": "88961994"}, {"cat": "high", "gender": "boys", "name": "موسی بن عمران", "address": "تهران، منطقه ۶، خ فلسطین شمالی. کوچه مرتضی زاده. پلاك 2", "post": "", "phone": "88955869"}, {"cat": "high", "gender": "boys", "name": "نوید صالحین", "address": "تهران، منطقه ۶، خ كارگر شمالي. شهرك والفجر. خ 11", "post": "", "phone": "88065324"}, {"cat": "vocational", "gender": "girls", "name": "شکوه شفق", "address": "تهران، منطقه ۶", "post": "", "phone": "88948291"}, {"cat": "vocational", "gender": "boys", "name": "فراگیران مرزی", "address": "تهران، منطقه ۶، خیابان مطهری بعد از تقاطع قائم مقام ابتدای خیابان گلریز پلاک 10", "post": "", "phone": "86074250"}, {"cat": "vocational", "gender": "boys", "name": "فرهنگ جوان", "address": "تهران، منطقه ۶، بالاترازمیدان ولیعصر کوچه شهید فخاری پلاک 24", "post": "", "phone": "88925518"}, {"cat": "vocational", "gender": "boys", "name": "فناوری مالی", "address": "تهران، منطقه ۶، خیابان استاد نجات الهی جنوبی کوچه نوید پلاک 23", "post": "", "phone": "88942754"}, {"cat": "vocational", "gender": "boys", "name": "سينماگران جوان", "address": "تهران، منطقه ۶، میدان ارژانتين خیابان احمد قيصر (بخارست)كوچه 9 پلاک 4", "post": "", "phone": "88104538"}, {"cat": "vocational", "gender": "girls", "name": "گرافيك بشارت", "address": "تهران، منطقه ۶، پایین تر از میدان ولیعصر کوچه فرهنگ حسینی پلاک 14", "post": "", "phone": "88207004-5"}, {"cat": "vocational", "gender": "boys", "name": "هگمتانه", "address": "تهران، منطقه ۶، خیابان کارگر شمالی خیابان نصرت نرسيده به خیابان جمالزاده پلاک 67", "post": "", "phone": "66561869"}]};
+const genderInfo = {boys:{label:'پسرانه',cls:'boys'},girls:{label:'دخترانه',cls:'girls'},other:{label:'نامشخص',cls:''}};
+let currentCategory='';
+let currentFilter='all';
+
+function toggleTheme(){
+  const html=document.documentElement,btn=document.getElementById('themeBtn');
+  if(html.getAttribute('data-theme')==='light'){html.setAttribute('data-theme','dark');btn.innerHTML='☀️';}
+  else{html.setAttribute('data-theme','light');btn.innerHTML='🌙';}
+}
+
+function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function mapsLink(addr){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('تهران منطقه 6 '+addr);}
+function telHref(p){var s=String(p).replace(/[۰-۹]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d);});s=s.split('-')[0];s=s.replace(/[^0-9+]/g,'');if(s&&s.charAt(0)!=='+'&&s.charAt(0)!=='0'){s='021'+s;}return 'tel:'+s;}
+
+function renderCategories(){
+  const grid=document.getElementById('categoryGrid');grid.innerHTML='';
+  DB.order.forEach(cat=>{
+    const count=DB.schools.filter(s=>s.cat===cat).length;
+    const shortTitle={primary:'دبستان',middle:'دبیرستان دوره اول',high:'دبیرستان دوره دوم',vocational:'هنرستان و کاردانش'}[cat];
+    const d=document.createElement('div');d.className='card';d.onclick=()=>openCategory(cat);
+    d.innerHTML='<div class="card-icon">'+DB.icons[cat]+'</div><div class="card-title">'+shortTitle+'</div><div class="card-count">'+toFa(count)+' مدرسه</div>';
+    grid.appendChild(d);
+  });
+}
+
+function toFa(n){return String(n).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);}
+
+function schoolCardHTML(s,showCat,q){
+  const g=genderInfo[s.gender]||genderInfo.other;
+  const gBadge=g.cls?'<span class="gender-badge '+g.cls+'">'+g.label+'</span>':'';
+  const catBadge=showCat?'<span class="cat-badge">'+ {primary:'دبستان',middle:'متوسطه اول',high:'متوسطه دوم',vocational:'هنرستان'}[s.cat] +'</span>':'';
+  const phone=s.phone?'<div class="school-detail"><strong>📞 تلفن:</strong> <a class="call-link" href="'+telHref(s.phone)+'">☎️ '+toFa(esc(s.phone))+'</a></div>':'';
+  const name=hl(esc(s.name),q);
+  const addr=hl(esc(s.address),q);
+  return '<div class="school-card"><div class="school-header"><div class="school-name"><span style="color:var(--primary);">🔹</span> '+name+'</div><div class="badges">'+catBadge+gBadge+'</div></div>'+
+    '<div class="school-detail"><strong>📍 آدرس:</strong> <span><a href="'+mapsLink(s.address)+'" target="_blank" rel="noopener">'+addr+'</a></span></div>'+phone+'</div>';
+}
+
+function hl(text,q){if(!q)return text;try{const re=new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi');return text.replace(re,'<mark>$1</mark>');}catch(e){return text;}}
+
+function openCategory(cat){
+  currentCategory=cat;currentFilter='all';
+  document.getElementById('pageTitle').innerText=DB.titles[cat];
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.toggle('active',b.getAttribute('data-filter')==='all'));
+  renderSchools();
+  showPage('detailPage');
+}
+
+function applyFilter(f){
+  currentFilter=f;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.toggle('active',b.getAttribute('data-filter')===f));
+  renderSchools();
+}
+
+function renderSchools(){
+  const list=document.getElementById('schoolList');list.innerHTML='';
+  let arr=DB.schools.filter(s=>s.cat===currentCategory);
+  if(currentFilter!=='all')arr=arr.filter(s=>s.gender===currentFilter);
+  if(arr.length===0){list.innerHTML='<div class="empty-state">مدرسه‌ای با این شرایط ثبت نشده است. 🔍</div>';return;}
+  list.innerHTML=arr.map(s=>schoolCardHTML(s,false,'')).join('');
+}
+
+let searchGender='all', searchStage='all';
+function setSearchGender(g){searchGender=g;document.querySelectorAll('[data-sgender]').forEach(b=>b.classList.toggle('active',b.getAttribute('data-sgender')===g));renderSearch();}
+function setSearchStage(st){searchStage=st;document.querySelectorAll('[data-sstage]').forEach(b=>b.classList.toggle('active',b.getAttribute('data-sstage')===st));renderSearch();}
+function onSearch(){
+  const q=document.getElementById('globalSearch').value.trim();
+  if(!q){showPage('homePage');return;}
+  renderSearch();
+  showPage('searchPage');
+}
+function renderSearch(){
+  const q=document.getElementById('globalSearch').value.trim();
+  const ql=q.toLowerCase();
+  let arr=DB.schools.filter(s=>(s.name||'').toLowerCase().includes(ql)||(s.address||'').toLowerCase().includes(ql));
+  if(searchGender!=='all')arr=arr.filter(s=>s.gender===searchGender);
+  if(searchStage!=='all')arr=arr.filter(s=>s.cat===searchStage);
+  document.getElementById('resultsCount').innerText=arr.length? (toFa(arr.length)+' نتیجه برای «'+q+'»') : '';
+  const list=document.getElementById('searchList');
+  list.innerHTML=arr.length? arr.map(s=>schoolCardHTML(s,true,q)).join('') : '<div class="empty-state">مدرسه‌ای با «'+esc(q)+'» پیدا نشد. 🔍</div>';
+}
+
+function goHome(){document.getElementById('globalSearch').value='';showPage('homePage');}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');}
+
+renderCategories();
+</script>
+</body>
+</html>
